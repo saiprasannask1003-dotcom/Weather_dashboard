@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #800000, #F5DEB3);
+    overflow: hidden;
+    color: #ffffff;
+}
+
+/* Cursor Canvas */
+#cursorCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Background Shapes */
+.bg-shape {
+    position: fixed;
+    filter: blur(8px);
+    opacity: 0.6;
+    z-index: 0;
+}
+
+.blob {
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #F5DEB3, #800000);
+}
+
+.blob-1 {
+    width: 260px;
+    height: 260px;
+    top: -60px;
+    left: -40px;
+}
+
+.blob-2 {
+    width: 320px;
+    height: 320px;
+    bottom: -80px;
+    right: -60px;
+}
+
+.circle {
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.4), transparent);
+}
+
+.circle-1 {
+    width: 220px;
+    height: 220px;
+    top: 20%;
+    right: 15%;
+}
+
+.circle-2 {
+    width: 180px;
+    height: 180px;
+    bottom: 18%;
+    left: 20%;
+}
+
+.wave {
+    background: linear-gradient(90deg, rgba(255,255,255,0.15), transparent);
+    border-radius: 60% 40% 60% 40%;
+}
+
+.wave-1 {
+    width: 120%;
+    height: 180px;
+    top: 55%;
+    left: -10%;
+    transform: rotate(-4deg);
+}
+
+.wave-2 {
+    width: 120%;
+    height: 160px;
+    top: 10%;
+    left: -10%;
+    transform: rotate(3deg);
+    opacity: 0.4;
+}
+
+/* Layout */
+.page-wrapper {
+    position: relative;
+    z-index: 2;
+    padding: 20px 5vw 40px;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.logo-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr 1.1fr;
+    gap: 20px;
+}
+
+/* Panels */
+.panel {
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+}
+
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* Left Panel */
+.big-temp {
+    font-size: 52px;
+    font-weight: 700;
+}
+
+.condition {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+}
+
+/* Center Panel */
+.center-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    width: 260px;
+    padding: 12px 18px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: none;
+    background: #800000;
+    color: white;
+    cursor: pointer;
+}
+
+/* Weather Card */
+.weather-card {
+    width: 320px;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.card-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.card-item {
+    flex: 1;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.18);
+}
+
+.label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.value {
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+/* Right Panel */
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.22);
+}
+
+/* API status and accessible loading feedback */
+.api-status {
+    width: min(100%, 320px);
+    min-height: 20px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.4;
+    color: #fff;
+}
+.api-status.error { color: #ffe0e0; }
+.api-status.success { color: #e4ffe9; }
+.search-box button:disabled { opacity: 0.7; cursor: wait; }
+@media (max-width: 900px) {
+    body { overflow: auto; }
+    .main-layout { grid-template-columns: 1fr; }
+    .left-panel, .right-panel { align-items: center; }
+    .weather-card { width: min(100%, 420px); }
+    .search-box { width: min(100%, 420px); }
+    .search-box input { min-width: 0; width: 100%; }
+    .page-wrapper { padding-bottom: 30px; }
+}

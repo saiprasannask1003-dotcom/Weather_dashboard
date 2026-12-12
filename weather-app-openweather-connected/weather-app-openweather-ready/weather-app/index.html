@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="cursorCanvas"></canvas>
+
+    <div class="bg-shape blob blob-1"></div>
+    <div class="bg-shape blob blob-2"></div>
+    <div class="bg-shape circle circle-1"></div>
+    <div class="bg-shape circle circle-2"></div>
+    <div class="bg-shape wave wave-1"></div>
+    <div class="bg-shape wave wave-2"></div>
+
+    <div class="page-wrapper">
+        <header class="top-bar">
+            <div class="logo-circle">W</div>
+            <div class="top-text">
+                <h1>Weather Dashboard</h1>
+                <p>Real-time weather with a modern maroon & sandal UI</p>
+            </div>
+        </header>
+
+        <main class="main-layout">
+
+            <section class="panel left-panel">
+                <div class="big-temp" id="bigTemp">--°C</div>
+                <div class="condition" id="conditionText">Search a city</div>
+                <div class="icon-circle" id="weatherIcon">☁️</div>
+            </section>
+
+            <section class="center-panel">
+                <div class="search-box">
+                    <input type="text" id="cityInput" placeholder="Enter city name...">
+                    <button id="searchBtn">Search</button>
+                </div>
+                <p id="apiStatus" class="api-status" role="status" aria-live="polite">Enter a city to get live weather.</p>
+
+                <div class="weather-card glass" id="weatherCard">
+                    <h2 id="cityName">City Name</h2>
+
+                    <div class="card-row">
+                        <div class="card-item">
+                            <span class="label">Temperature</span>
+                            <span class="value" id="temp">--°C</span>
+                        </div>
+                        <div class="card-item">
+                            <span class="label">Humidity</span>
+                            <span class="value" id="humidity">--%</span>
+                        </div>
+                    </div>
+
+                    <div class="card-row">
+                        <div class="card-item">
+                            <span class="label">Wind Speed</span>
+                            <span class="value" id="wind">-- km/h</span>
+                        </div>
+                        <div class="card-item">
+                            <span class="label">Pressure</span>
+                            <span class="value" id="pressure">-- hPa</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel right-panel glass">
+                <h3>Details</h3>
+
+                <div class="detail-row">
+                    <span>Sunrise</span>
+                    <span id="sunrise">--:--</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Sunset</span>
+                    <span id="sunset">--:--</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Feels Like</span>
+                    <span id="feelsLike">--°C</span>
+                </div>
+
+                <div class="detail-row">
+                    <span>Visibility</span>
+                    <span id="visibility">-- km</span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
